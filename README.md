@@ -1,37 +1,35 @@
-# DS Bootcamp · Economic Indicators Analysis
+# Can financial markets help forecast the U.S. economy?
 
-市场价格能否帮助预测通胀和失业率？宏观指标能否帮助预测股市收益？本项目用 Yahoo Finance 和 FRED 的月度数据，在每个预测时点按当时可用的信息构造特征，并用按年份滚动重训的方法比较模型和简单基准。
+[Chinese edition](README%28CN%29.md) · [Final presentation (14 slides)](final-project/slides/Final-Presentation.pptx) · [Modeling notebook](final-project/colab_section/colab_modeling_section.ipynb) · [Python version](final-project/colab_section/colab_modeling_section_test.py)
 
-**从这里开始** · [期末汇报 PowerPoint（14 页）](final-project/slides/Final-Presentation.pptx) · [最终建模 Notebook](final-project/colab_section/colab_modeling_section.ipynb) · [对应 Python 版本](final-project/colab_section/colab_modeling_section_test.py) · [2026 年逐月预测](final-project/results/holdout_2026/monthly_predictions.csv)
+For our NYU Data Science Bootcamp final project, we compared monthly forecasts from market and macroeconomic indicators with simple benchmarks. We aligned Yahoo Finance prices and FRED releases to the information available at each forecast date. Alan Wu led modeling on a team with Om Dash, Selina Zheng, and Carolina Zhu.
 
-## 任务与结果
+## What the forecasts showed
 
-| 任务 | 月底预测的量 | 比较基准与主要发现 |
+| Target at month-end | Benchmark | Result |
 |---|---|---|
-| T1 通胀 | 下个月 CPI 同比通胀率相对最近已公布月份的变化 | 仅用 CPI 的基数效应规则就比预测通胀不变降低约 31% 的测试 RMSE。2020–2025 年，加入油价的 Lasso 与算术规则基本打平。 |
-| T2 失业率 | 三个月后失业率相对最近已公布月份的变化 | 相对失业率不变的预测，没有稳定增益。训练中是否包含疫情月份会显著影响误差。 |
-| T3 标普 500 | 下个月的指数收益率 | 按验证期规则选中了历史平均收益率。 |
-| T4 联邦基金利率（后续探索） | 利率变化 | 后续变量和模型探索中，简单的惯性规则表现最好。 |
+| Next month's year-over-year CPI inflation relative to the latest release | A CPI-only rule that accounts for the two months dropping out of the annual comparison | The rule cut test RMSE by about 31% relative to predicting no change. A Lasso model using oil prices essentially tied the rule in 2020–2025. |
+| Unemployment three months ahead relative to the latest release | No change | No consistent improvement. Including pandemic observations in training materially changed later predictions. |
+| Next month's S&P 500 return | Historical mean return | The validation procedure selected the historical mean. |
+| Change in the federal funds rate over three months (exploratory) | Continue the previous three-month change | The simple momentum rule ranked first in validation. |
 
-训练与验证按时间排序，2015–2019 年用于选参，2020–2025 年用于测试。项目记录了查看测试结果后调整模型选择规则的过程。随后单独评估了冻结的通胀 Lasso。2026 年 1–8 月，Lasso 的 MAE 为 0.341 个百分点，算术规则为 0.597，Lasso 在 7 个发起月的绝对误差更小。因所需的历史 CPI 缺失，9 月和 10 月未纳入。八个月的结果只能说明该时期的表现。[评估说明](final-project/notes/08_2026一次性确认结果.md)
+We selected model settings using 2015–2019 and evaluated forecasts for 2020–2025. The team added its simplicity criterion after seeing initial test results. A separate check froze the inflation model before scoring January–August 2026. Lasso's mean absolute error was **0.341 percentage points**, versus **0.597** for the CPI-only rule. It had the smaller absolute error in seven of eight months. Missing historical CPI prevented evaluation of September and October. [Monthly predictions](final-project/results/holdout_2026/monthly_predictions.csv) · [Holdout interpretation](final-project/notes/08_2026_holdout.md)
 
-## 文件导航
+## Explore the work
 
-| 内容 | 入口 |
+| Question | Files |
 |---|---|
-| 完整建模流程、测试日志与 Notebook 生成器 | [colab_section](final-project/colab_section) |
-| 原始建模与数据对齐检查 | [model_draft.py](final-project/model_draft.py) · [verify_eda_shift.py](final-project/verify_eda_shift.py) |
-| 审核反馈、冻结参数、疫情敏感性 | [review_fixes.py](final-project/review_fixes.py) · [holdout_2026.py](final-project/holdout_2026.py) · [covid_effect.py](final-project/covid_effect.py) |
-| 后续变量组合与更多模型 | [explore_combos.py](final-project/explore_combos.py) · [explore_models.py](final-project/explore_models.py) |
-| 数据、结果与图表 | [历史快照](final-project/data_snapshot) · [2026 快照](final-project/data_snapshot_2026) · [运行结果](final-project/results) · [汇报图](final-project/slides) |
-| 项目笔记及早期独立审核 | [notes 01–11](final-project/notes) · [审核脚本与报告](final-project/audit_独立审核) |
-| 独立修正、重跑和新旧指标对照 | [独立验证项目](DS_Bootcamp_Final_Model_verified) · [完整指标对照](DS_Bootcamp_Final_Model_verified/results/model_draft/test_metrics_old_new.csv) |
+| How were forecasts and release lags implemented? | [Notebook, generator and test log](final-project/colab_section) · [Modeling script](final-project/model_draft.py) · [EDA alignment](final-project/verify_eda_shift.py) |
+| How were reviewer feedback and the pandemic handled? | [Review fixes](final-project/review_fixes.py) · [Frozen-model evaluation](final-project/holdout_2026.py) · [Pandemic sensitivity](final-project/covid_effect.py) |
+| Did additional predictors or models help? | [Feature experiments](final-project/explore_combos.py) · [Model comparisons](final-project/explore_models.py) |
+| Where are the inputs and outputs? | [Historical snapshots](final-project/data_snapshot) · [2026 snapshots](final-project/data_snapshot_2026) · [Metrics and logs](final-project/results) · [Presentation materials](final-project/slides) |
+| How did the conclusions evolve? | [Research notes 01–11](final-project/notes) · [Initial audit](final-project/independent-audit) · [Review responses](final-project/notes/07_review_responses.md) |
 
-主项目记录了收到反馈后的探索和 2026 年评估。独立验证版修正了通胀和失业率训练标签的发布截止，并在去重股指后按原 672 次滞后比较校正 EDA 门槛。两个版本各自保留脚本和输出。例如 T1 的独立重跑给出 Lasso 测试 RMSE 0.564，主项目的反馈记录为 0.563。引用具体数值时应注明版本。[主项目反馈](final-project/notes/07_交叉验证反馈与修正.md) · [独立验证说明](DS_Bootcamp_Final_Model_verified/notes/04_建模草稿说明.md)
+The [independent replication](DS_Bootcamp_Final_Model_verified) applies the publication delay to inflation and unemployment training labels. It also counts equity indices once and screens lead–lag correlations against the original 672 comparisons. The replication's inflation Lasso test RMSE was 0.564, compared with 0.563 in the main project's review. Each directory contains its own scripts and outputs. [Side-by-side metrics](DS_Bootcamp_Final_Model_verified/results/model_draft/test_metrics_old_new.csv) · [Replication notes](DS_Bootcamp_Final_Model_verified/notes/04_modeling_notes.md)
 
-## 本地复现
+## Reproduce the independent analysis
 
-从仓库根目录运行以下命令，在 Python 环境中安装依赖并使用独立验证版随附的数据快照重新计算 EDA 和模型指标。
+From the repository root, install the Python dependencies and run:
 
 ```sh
 python -m pip install -r final-project/requirements.txt
@@ -39,4 +37,4 @@ python DS_Bootcamp_Final_Model_verified/verify_eda_shift.py
 python DS_Bootcamp_Final_Model_verified/model_draft.py
 ```
 
-重跑会更新对应项目的 results 目录。最终 Notebook 含在线数据下载步骤，数据源的后续修订可能改变结果。直接核对归档实验可使用随附的 CSV、参数 JSON 和运行日志。根目录的 build_verified_notes.py 是生成历史对照说明的辅助脚本，保留了原工作站的数据路径。
+These commands update the replication's results directory using the bundled snapshots. The final notebook also supports online data downloads, whose values may change with revisions. The archived CSVs, parameter JSON, and run logs record the published experiments. The root-level `build_verified_notes.py` regenerates the historical comparison tables and replication notes.
