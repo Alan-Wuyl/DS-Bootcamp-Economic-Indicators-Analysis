@@ -2,7 +2,7 @@
 
 市场价格能否帮助预测通胀和失业率？宏观指标能否帮助预测股市收益？本项目用 Yahoo Finance 和 FRED 的月度数据，在每个预测时点按当时可用的信息构造特征，并用按年份滚动重训的方法比较模型和简单基准。
 
-**从这里开始** · [最终建模 Notebook](final-project/colab_section/colab_modeling_section.ipynb) · [对应 Python 版本](final-project/colab_section/colab_modeling_section_test.py) · [2026 年逐月预测](final-project/results/holdout_2026/monthly_predictions.csv)
+**从这里开始** · [期末汇报 PowerPoint（14 页）](final-project/slides/Final-Presentation.pptx) · [最终建模 Notebook](final-project/colab_section/colab_modeling_section.ipynb) · [对应 Python 版本](final-project/colab_section/colab_modeling_section_test.py) · [2026 年逐月预测](final-project/results/holdout_2026/monthly_predictions.csv)
 
 ## 任务与结果
 
