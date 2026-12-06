@@ -1,0 +1,24 @@
+﻿sp500: overlap days 22, max abs diff 0.0000
+sp500: last date 2026-10-30, rows added 209
+gold: overlap days 22, max abs diff 0.0000
+gold: last date 2026-10-30, rows added 209
+
+per month (percentage points of inflation):
+         actual  frozen_lasso  no_fit_rule  persistence   oil_%  oil_last_%  base_effect
+2026-01  -0.219        -0.073       -0.210          0.0  12.644      -2.253        0.652
+2026-02   0.895         0.245        0.140          0.0   3.814      12.644        0.258
+2026-03   1.345         0.759        0.211          0.0  53.614       3.814        0.195
+2026-04   0.881         0.603        0.287          0.0   5.619      53.614        0.261
+2026-05  -0.316        -0.099        0.276          0.0 -16.090       5.619        0.353
+2026-06  -0.863        -0.445        0.212          0.0 -22.598     -16.090        0.483
+2026-07  -0.111        -0.084        0.001          0.0  22.109     -22.598        0.577
+2026-08   0.413         0.009       -0.093          0.0   1.010      22.109        0.643
+
+metrics:
+               RMSE    MAE  skill_vs_persistence_%  skill_vs_rule_%
+model                                                              
+persistence   0.747  0.630                    0.00           -5.832
+no_fit_rule   0.706  0.597                    5.51            0.000
+frozen_lasso  0.395  0.341                   47.09           44.005
+
+month-by-month wins: {'lasso_beats_persistence_months': 8, 'lasso_beats_rule_months': 7, 'rule_beats_persistence_months': 4, 'n_months': 8}

@@ -1,0 +1,14 @@
+market,macro,lag,corr,leader
+Oil_Price,Inflation_Rate,1,0.419,Oil_Price
+Oil_Price,Unemployment_Rate,-1,0.395,Unemployment_Rate
+Oil_Price,GDP_Growth,11,0.262,Oil_Price
+SP500_Close,Inflation_Rate,1,0.246,SP500_Close
+DOW_Close,Unemployment_Rate,1,-0.239,DOW_Close
+DOW_Close,Inflation_Rate,1,0.234,DOW_Close
+SP500_Close,Unemployment_Rate,1,-0.231,SP500_Close
+USD_per_EUR,Inflation_Rate,1,0.216,USD_per_EUR
+SP500_Close,Interest_Rate,1,0.192,SP500_Close
+DOW_Close,Interest_Rate,1,0.187,DOW_Close
+NASDAQ_Close,Inflation_Rate,1,0.18,NASDAQ_Close
+Oil_Price,Interest_Rate,1,0.179,Oil_Price
+DOW_Close,GDP_Growth,1,0.174,DOW_Close

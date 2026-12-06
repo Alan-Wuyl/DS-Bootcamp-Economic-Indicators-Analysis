@@ -1,0 +1,63 @@
+﻿
+==================== T1_inflation  (valid n=60, test n=69, calm n=56)
+                      model                     params  valid_skill_%  test_skill_% test_skill_90%  calm_test_skill_%  test_skill_vs_rule_% vs_rule_90%
+Round-1 Lasso (15 features)               alpha=0.1468           49.9          31.0        [7, 48]               28.5                   0.0   [-34, 25]
+                  SVR (RBF)             C=1.0, eps=0.1           43.8          23.9        [8, 39]               27.5                 -10.2   [-38, 13]
+                Elastic Net alpha=0.3162, l1_ratio=0.5           43.3          32.7       [11, 49]               27.7                   2.5   [-34, 29]
+                      Huber                  alpha=1.0           38.6           9.6      [-29, 33]               22.2                 -31.0  [-67, -11]
+                     HistGB         depth=2, iters=100           36.0          28.9        [4, 44]               23.6                  -3.0   [-34, 19]
+                Extra trees           depth=4, leaf=10           32.9          23.8       [10, 33]               19.7                 -10.3   [-46, 14]
+                        PLS                        k=5           29.6          15.8      [-20, 37]               25.4                 -21.9   [-55, -4]
+                        KNN              k=10, uniform           25.1          20.8        [8, 31]               18.3                 -14.7   [-52, 11]
+              Poly2 + Ridge                  alpha=100           23.3         -75.3     [-186, 34]               31.3                -153.9  [-272, -6]
+            Rule A (no-fit)                                      21.2          31.0       [13, 45]               37.6                   0.0      [0, 0]
+                        PCR                        k=8           14.0          22.2       [-8, 43]               17.3                 -12.7   [-57, 17]
+        Baseline: no change                                       0.0           0.0         [0, 0]                0.0                 -44.9  [-83, -15]
+              Decision tree           depth=3, leaf=20           -4.5          14.0      [-11, 28]               10.5                 -24.6   [-65, -0]
+
+==================== T2_unemployment  (valid n=60, test n=68, calm n=55)
+                      model                     params  valid_skill_%  test_skill_% test_skill_90%  calm_test_skill_%  test_skill_vs_rule_% vs_rule_90%
+                Extra trees           depth=4, leaf=10           19.9           0.3       [-17, 5]               -9.7                  43.4   [-24, 64]
+              Decision tree           depth=2, leaf=10           19.5         -10.2     [-273, -3]             -216.4                  37.5  [-241, 58]
+                     HistGB         depth=2, iters=100           14.8          -2.6      [-130, 1]             -100.0                  41.8  [-124, 62]
+                  SVR (RBF)             C=0.1, eps=0.1           13.4          -0.4       [-7, -0]               -6.5                  43.0   [-17, 65]
+                        PCR                        k=8           12.1         -12.2      [-46, 16]              -16.7                  36.3   [-29, 54]
+                        KNN              k=40, uniform           11.1          -0.3        [-2, 8]               -0.6                  43.1   [-12, 66]
+Round-1 Lasso (15 features)               alpha=0.0046           11.1         -14.4       [-54, 7]              -34.0                  35.1   [-48, 51]
+              Poly2 + Ridge                 alpha=1000           10.0         -31.6     [-93, -18]              -42.8                  25.3   [-60, 40]
+                        PLS                        k=3            8.6         -12.3       [-50, 9]              -30.3                  36.3   [-45, 53]
+                      Huber                  alpha=1.0            7.1          -6.7      [-30, 15]               -2.0                  39.5   [-13, 57]
+                Elastic Net alpha=0.0100, l1_ratio=0.2            6.6         -11.6       [-48, 5]              -35.7                  36.7   [-52, 53]
+        Baseline: no change                                       0.0           0.0         [0, 0]                0.0                  43.3    [-9, 66]
+   Rule: same pace (no-fit)                                     -32.8         -76.3      [-195, 8]               16.4                   0.0      [0, 0]
+
+==================== T3_sp500  (valid n=60, test n=70, calm n=57)
+                    model                     params  valid_skill_%  test_skill_% test_skill_90%  calm_test_skill_%
+            Decision tree           depth=1, leaf=10            0.6          -5.4       [-10, 1]               -1.6
+Baseline: historical mean                                       0.0           0.0         [0, 0]                0.0
+              Elastic Net alpha=1.0000, l1_ratio=0.8           -0.6           0.0        [-0, 0]               -0.0
+            Poly2 + Ridge                alpha=10000           -0.7          -3.0        [-8, 2]                0.6
+                SVR (RBF)             C=0.1, eps=0.5           -1.5          -0.0        [-1, 2]               -0.2
+                      PCR                        k=1           -1.8          -2.4       [-5, -0]               -1.4
+                      KNN              k=40, uniform           -2.4          -0.3        [-2, 2]               -0.2
+              Extra trees           depth=2, leaf=10           -3.1          -1.3        [-4, 2]               -0.7
+                      PLS                        k=1           -8.2          -8.3      [-16, -2]               -4.9
+                   HistGB         depth=2, iters=100          -12.2          -2.7        [-8, 5]               -1.8
+                    Huber                  alpha=1.0          -13.1         -38.3      [-81, -6]               -8.4
+
+==================== T4_fedfunds  (valid n=60, test n=69, calm n=56)
+                   model                     params  valid_skill_%  test_skill_% test_skill_90%  calm_test_skill_%  test_skill_vs_rule_% vs_rule_90%
+Rule: same move (no-fit)                                      22.5          16.0      [-40, 47]               35.9                   0.0      [0, 0]
+             Extra trees           depth=6, leaf=10           21.1          10.5        [2, 18]               11.3                  -6.5   [-68, 36]
+                   Huber                  alpha=1.0           19.4          23.9      [-16, 46]               40.7                   9.4   [-11, 24]
+             Elastic Net alpha=0.1000, l1_ratio=0.5           18.8          16.6        [1, 33]               21.6                   0.7   [-43, 37]
+           Decision tree           depth=1, leaf=10           18.4           2.0       [-16, 5]                2.0                 -16.7   [-83, 19]
+               SVR (RBF)             C=1.0, eps=0.1           15.3           3.5       [-4, 11]                2.7                 -14.9   [-85, 32]
+                  HistGB         depth=3, iters=300            8.6         -16.9      [-47, -6]              -21.7                 -39.2  [-131, 11]
+                     PLS                        k=5            7.6          18.8      [-11, 34]               25.4                   3.4   [-36, 28]
+           Poly2 + Ridge                  alpha=100            5.6         -30.1      [-145, 9]                7.9                 -54.9 [-133, -25]
+     Baseline: no change                                       0.0           0.0         [0, 0]                0.0                 -19.0   [-88, 28]
+                     PCR                        k=8           -0.4         -39.9     [-151, -6]               -7.1                 -66.6 [-140, -39]
+                     KNN              k=40, uniform           -1.3           4.3       [-2, 13]                5.8                 -13.9   [-77, 31]
+
+saved to E:\Claude\Documents\DS_Bootcamp_Final_Model_2026-11-27\results\explore_models

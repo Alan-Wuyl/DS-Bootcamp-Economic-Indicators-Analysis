@@ -1,0 +1,4 @@
+version,months,strong_pairs,market_leads,lag_counts,same_month_descriptive_cells
+A_as_in_colab,304,5,5,"{1: 1, 3: 3, 7: 1}",1
+B_shift_undone,299,5,4,"{-1: 1, 1: 3, 11: 1}",5
+C_shift_undone_no2020,286,1,1,{1: 1},5

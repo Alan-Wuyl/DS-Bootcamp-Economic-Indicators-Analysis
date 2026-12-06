@@ -1,0 +1,115 @@
+﻿
+==================== T1_inflation ====================
+rows: 297 | 2001-01-31 .. 2025-10-31
+validation baseline (persistence) RMSE = 0.3836
+validation no-fit inflation rule RMSE = 0.3025
+                     model                           features                                                       params   RMSE    MAE  skill_vs_baseline_%
+          Neural net (MLP)                                all                               {'hidden': (4,), 'alpha': 1.0} 0.1883 0.1605              50.9117
+                     Lasso                                all                                            {'alpha': 0.1468} 0.1922 0.1488              49.9116
+         Gradient boosting                                all {'max_depth': 2, 'n_estimators': 150, 'learning_rate': 0.02} 0.2123 0.1709              44.6541
+                     Ridge                                all                                             {'alpha': 100.0} 0.2184 0.1747              43.0821
+             Random forest                                all                     {'max_depth': 3, 'min_samples_leaf': 10} 0.2638 0.1968              31.2454
+    Linear (core features)                               core                                                           {} 0.2783 0.2107              27.4497
+Linear (base effect + oil) [base_effect, ret_Oil, ret_Oil_l1]                                                           {} 0.2799 0.2108              27.0364
+ Linear (base effect only)                      [base_effect]                                                           {} 0.2936 0.2297              23.4735
+       Linear (macro only)                         macro_only                                                           {} 0.3097 0.2451              19.2685
+        Linear (rule only)                        [rule_pred]                                                           {} 0.3170 0.2638              17.3831
+       Linear (rule + oil)   [rule_pred, ret_Oil, ret_Oil_l1]                                                           {} 0.3614 0.2760               5.8113
+--> lowest validation RMSE: Neural net (MLP) {'hidden': (4,), 'alpha': 1.0}
+--> simplest within 5% of it: Lasso {'alpha': 0.1468}
+test skill vs the no-fit rule (%): {'Baseline (persistence)': -44.9, 'No-fit inflation rule': 0.0, 'Neural net (MLP)': -53.2, 'Lasso': 0.0, 'Gradient boosting': -3.9, 'Ridge': 4.3, 'Random forest': -11.6, 'Linear (core features)': -10.5, 'Linear (base effect + oil)': -14.9, 'Linear (base effect only)': -18.8, 'Linear (macro only)': -8.5, 'Linear (rule only)': 2.0, 'Linear (rule + oil)': 10.7}
+
+test baseline RMSE = 0.8156 (without 2020: 0.8112)
+                     model  RMSE   MAE  skill_%  skill_90%_low  skill_90%_high  RMSE_no2020  skill_no2020_%
+    Baseline (persistence) 0.816 0.607    0.000            NaN             NaN        0.811           0.000
+     No-fit inflation rule 0.563 0.439   30.974         12.911          45.406        0.507          37.445
+          Neural net (MLP) 0.862 0.638   -5.741        -50.864          19.651        0.809           0.270
+                     Lasso 0.563 0.416   31.005          6.504          48.238        0.580          28.536
+         Gradient boosting 0.585 0.445   28.288          6.469          41.831        0.611          24.643
+                     Ridge 0.539 0.403   33.932          8.986          50.524        0.575          29.068
+             Random forest 0.628 0.481   22.961          0.864          37.673        0.649          20.036
+    Linear (core features) 0.622 0.445   23.728         -7.395          44.943        0.582          28.290
+Linear (base effect + oil) 0.647 0.449   20.707        -11.363          43.404        0.600          26.009
+ Linear (base effect only) 0.669 0.474   17.994        -14.969          43.817        0.667          17.809
+       Linear (macro only) 0.611 0.448   25.115         -4.806          48.405        0.611          24.701
+        Linear (rule only) 0.552 0.422   32.354         11.336          49.115        0.493          39.227
+       Linear (rule + oil) 0.503 0.361   38.326         12.279          57.013        0.408          49.696
+
+core linear model, standardized coefficients (fit on 2000-2019):
+ret_Oil          0.2545
+ret_Oil_l1       0.2084
+base_effect     -0.5532
+infl_chg_last    0.0418
+Lasso keeps: {'ret_Oil': 0.1384, 'ret_Oil_l1': 0.0883, 'base_effect': -0.4138}
+Linear (rule only) raw coefficients (fit on 2000-2019): {'rule_pred': np.float64(1.1091)} intercept -0.0089
+Linear (rule + oil) raw coefficients (fit on 2000-2019): {'rule_pred': np.float64(1.1329), 'ret_Oil': np.float64(0.0314), 'ret_Oil_l1': np.float64(0.0246)} intercept -0.0485
+
+==================== T2_unemployment ====================
+rows: 296 | 2001-01-31 .. 2025-09-30
+validation baseline (persistence) RMSE = 0.2225
+                 model   features                                                       params   RMSE    MAE  skill_vs_baseline_%
+     Gradient boosting        all {'max_depth': 1, 'n_estimators': 400, 'learning_rate': 0.02} 0.1665 0.1195              25.1644
+         Random forest        all                     {'max_depth': 2, 'min_samples_leaf': 10} 0.1800 0.1317              19.1091
+      Neural net (MLP)        all                             {'hidden': (16,), 'alpha': 10.0} 0.1881 0.1340              15.4504
+                 Ridge        all                                             {'alpha': 100.0} 0.1902 0.1307              14.4958
+                 Lasso        all                                            {'alpha': 0.0046} 0.1978 0.1394              11.0869
+   Linear (macro only) macro_only                                                           {} 0.2151 0.1594               3.3015
+Linear (core features)       core                                                           {} 0.2152 0.1546               3.2947
+--> lowest validation RMSE: Gradient boosting {'max_depth': 1, 'n_estimators': 400, 'learning_rate': 0.02}
+--> simplest within 5% of it: Gradient boosting {'max_depth': 1, 'n_estimators': 400, 'learning_rate': 0.02}
+
+test baseline RMSE = 2.4947 (without 2020: 0.4396)
+                 model  RMSE   MAE  skill_%  skill_90%_low  skill_90%_high  RMSE_no2020  skill_no2020_%
+Baseline (persistence) 2.495 1.081    0.000            NaN             NaN        0.440           0.000
+     Gradient boosting 2.691 1.518   -7.865       -221.994          -3.034        1.205        -174.250
+         Random forest 2.528 1.117   -1.318        -12.874          10.391        0.441          -0.366
+      Neural net (MLP) 2.618 1.180   -4.924        -22.814           3.249        0.490         -11.371
+                 Ridge 2.735 1.177   -9.629        -37.487          16.719        0.487         -10.871
+                 Lasso 2.853 1.267  -14.369        -53.605           7.012        0.583         -32.571
+   Linear (macro only) 3.146 1.468  -26.125        -87.819         -11.187        0.722         -64.276
+Linear (core features) 3.050 1.435  -22.248        -75.646          -2.841        0.656         -49.132
+
+core linear model, standardized coefficients (fit on 2000-2019):
+ret_SP500_3m       -0.1121
+unrate_chg3_last    0.1783
+fedfunds_chg3      -0.1361
+Lasso keeps: {'ret_SP500': -0.0317, 'ret_SP500_3m': -0.0796, 'ret_Oil': -0.0221, 'ret_Oil_l1': -0.0228, 'ret_EURUSD': 0.0418, 'infl_last': 0.0256, 'infl_chg_last': -0.0265, 'base_effect': 0.0251, 'unrate_last': -0.0521, 'unrate_chg3_last': 0.1502, 'fedfunds': 0.0194, 'fedfunds_chg3': -0.1141, 'gdp_avail': -0.0786}
+
+==================== T3_sp500 ====================
+rows: 299 | 2001-01-31 .. 2025-11-30
+validation baseline (mean) RMSE = 3.4318
+                 model features                                                      params   RMSE    MAE  skill_vs_baseline_%
+                 Lasso      all                                           {'alpha': 1.4678} 3.4318 2.5328               0.0000
+                 Ridge      all                                          {'alpha': 10000.0} 3.4410 2.5400              -0.2668
+     Gradient boosting      all {'max_depth': 1, 'n_estimators': 50, 'learning_rate': 0.02} 3.5125 2.5720              -2.3500
+         Random forest      all                    {'max_depth': 2, 'min_samples_leaf': 20} 3.5876 2.6742              -4.5382
+Linear (core features)     core                                                          {} 3.5877 2.7608              -4.5401
+      Neural net (MLP)      all                             {'hidden': (4,), 'alpha': 10.0} 3.8654 2.8404             -12.6334
+--> lowest validation RMSE: Lasso {'alpha': 1.4678}
+--> simplest within 5% of it: Baseline (mean) 
+
+test baseline RMSE = 4.9909 (without 2020: 4.3896)
+                 model  RMSE   MAE  skill_%  skill_90%_low  skill_90%_high  RMSE_no2020  skill_no2020_%
+       Baseline (mean) 4.991 4.067    0.000            NaN             NaN        4.390           0.000
+                 Lasso 4.991 4.067    0.000          0.000           0.000        4.390           0.000
+                 Ridge 4.998 4.080   -0.150         -0.546           0.187        4.391          -0.035
+     Gradient boosting 5.258 4.216   -5.361        -12.979           0.405        4.656          -6.060
+         Random forest 5.105 4.140   -2.287         -5.183           1.133        4.441          -1.166
+Linear (core features) 7.000 5.215  -40.263        -87.249          -4.668        4.668          -6.348
+      Neural net (MLP) 6.685 4.947  -33.947        -75.451          -2.329        4.705          -7.180
+direction accuracy (Baseline (mean)): 0.648  | share of up months in test: 0.648
+direction accuracy (Baseline (mean)): 0.648  | share of up months in test: 0.648
+
+core linear model, standardized coefficients (fit on 2000-2019):
+infl_last          -0.7920
+unrate_chg3_last   -0.6522
+fedfunds            0.0996
+gdp_avail          -0.3220
+Lasso keeps: {}
+
+==================== SUMMARY ====================
+           task lowest_valid_rmse chosen_simplest_within_5%                                                       params  valid_skill_%  test_skill_%  test_skill_no2020_% test_skill_90%_interval
+   T1_inflation  Neural net (MLP)                     Lasso                                            {'alpha': 0.1468}           49.9          31.0                 28.5             [6.5, 48.2]
+T2_unemployment Gradient boosting         Gradient boosting {'max_depth': 1, 'n_estimators': 400, 'learning_rate': 0.02}           25.2          -7.9               -174.3          [-222.0, -3.0]
+       T3_sp500             Lasso           Baseline (mean)                                                                         0.0           0.0                  0.0              [nan, nan]
+saved to E:\Claude\Documents\DS_Bootcamp_Final_Model_2026-11-27\results\model_draft

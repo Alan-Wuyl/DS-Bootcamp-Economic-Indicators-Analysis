@@ -1,0 +1,4 @@
+task,lowest_valid_rmse,chosen_simplest_within_5%,params,valid_skill_%,test_skill_%,test_skill_no2020_%,test_skill_90%_interval
+T1_inflation,Neural net (MLP),Lasso,{'alpha': 0.1468},49.9,31.0,28.5,"[6.5, 48.2]"
+T2_unemployment,Gradient boosting,Gradient boosting,"{'max_depth': 1, 'n_estimators': 400, 'learning_rate': 0.02}",25.2,-7.9,-174.3,"[-222.0, -3.0]"
+T3_sp500,Lasso,Baseline (mean),,0.0,0.0,0.0,"[nan, nan]"

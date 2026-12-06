@@ -1,0 +1,54 @@
+﻿
+==================== T1_inflation  (rows 297, valid n=60, test n=69, calm test n=56)
+                                   model  valid_RMSE  valid_skill_%  test_RMSE  test_skill_% test_skill_90%  calm_test_skill_%  test_skill_vs_rule_% vs_rule_90%
+                  Lasso: all 20 features       0.212         44.721      0.550        32.610        [9, 50]             27.867                 2.371   [-34, 30]
+  OLS: base + pace + oil + oil_l1 + gold       0.276         28.098      0.614        24.683       [-5, 46]             31.336                -9.114   [-39, 11]
+OLS: base + pace + oil + oil_l1 + EURUSD       0.277         27.832      0.618        24.228       [-6, 45]             30.505                -9.773   [-40, 10]
+         OLS: base + pace + oil + oil_l1       0.281         26.866      0.617        24.311       [-6, 46]             31.266                -9.654   [-40, 11]
+ OLS: base + pace + oil up/down + oil_l1       0.282         26.583      0.591        27.501       [-1, 47]             28.862                -5.032   [-38, 16]
+          Rule A: last year's pace (old)       0.302         21.154      0.563        30.974       [13, 45]             37.634                 0.000      [0, 0]
+              OLS: rule A + oil + oil_l1       0.361          5.811      0.503        38.326       [12, 57]             49.629                10.650   [-10, 24]
+              OLS: rule B + oil + oil_l1       0.378          1.429      0.469        42.447       [26, 51]             44.399                16.621    [-1, 24]
+                     Baseline: no change       0.384          0.000      0.816         0.000         [0, 0]              0.000               -44.873  [-83, -15]
+       Rule B: recent 3-month pace (new)       0.393         -2.561      0.584        28.439        [0, 53]             42.328                -3.673   [-22, 16]
+  Lasso: alpha=0.1778, keeps ['base_effect', 'oil_down', 'oil_3m']
+
+==================== T2_unemployment  (rows 296, valid n=60, test n=68, calm test n=55)
+                                    model  valid_RMSE  valid_skill_%  test_RMSE  test_skill_% test_skill_90%  calm_test_skill_%  test_skill_vs_rule_% vs_rule_90%
+                   Lasso: all 20 features       0.208          6.517      2.785       -11.626       [-49, 4]            -37.732                36.669   [-55, 52]
+       Huber: momentum + S&P 3m + fed chg       0.210          5.609      2.972       -19.115      [-62, 16]            -12.524                32.420   [-28, 52]
+         OLS: momentum + S&P 3m + fed chg       0.215          3.295      3.050       -22.248      [-76, -3]            -50.848                30.642   [-69, 45]
+OLS no-covid: momentum + S&P 3m + fed chg       0.215          3.295      3.010       -20.675      [-66, 30]             13.330                31.535     [2, 59]
+                      Baseline: no change       0.222          0.000      2.495         0.000         [0, 0]              0.000                43.265    [-9, 66]
+                            OLS: momentum       0.238         -7.175      3.418       -36.994     [-104, -4]            -25.540                22.276   [-38, 37]
+          OLS: momentum + S&P 3m + oil 3m       0.241         -8.214      3.208       -28.577       [-86, 5]            -19.280                27.051   [-36, 43]
+          OLS no-covid: momentum + S&P 3m       0.241         -8.466      3.192       -27.970      [-83, 29]             23.799                27.396    [13, 55]
+                   OLS: momentum + S&P 3m       0.241         -8.466      3.227       -29.342      [-89, -4]            -41.876                26.617   [-57, 39]
+                   OLS: momentum + S&P 6m       0.249        -11.928      3.110       -24.649      [-77, -2]            -35.993                29.280   [-51, 43]
+         Rule: same pace as last 3 months       0.295        -32.785      4.397       -76.257      [-195, 8]             16.434                 0.000      [0, 0]
+  Lasso: alpha=0.0010, keeps ['ret_SP500', 'ret_SP500_3m', 'ret_Gold', 'ret_Oil_l1', 'ret_EURUSD', 'ret_USDJPY', 'infl_last', 'infl_chg_last', 'base_effect', 'unrate_last', 'unrate_chg3_last', 'fedfunds', 'fedfunds_chg3', 'gdp_avail', 'oil_up', 'oil_down', 'oil_3m', 'sp500_6m', 'mom3_last']
+
+==================== T3_sp500  (rows 298, valid n=60, test n=70, calm test n=57)
+                          model  valid_RMSE  valid_skill_%  test_RMSE  test_skill_% test_skill_90%  calm_test_skill_%
+      Huber: fed chg + infl chg       3.427          0.134      5.108        -1.636        [-4, 2]             -1.317
+OLS: unemployment chg + fed chg       3.429          0.090      5.371        -6.877       [-16, 0]             -1.519
+      Baseline: historical mean       3.432          0.000      5.026         0.000         [0, 0]              0.000
+         Lasso: all 20 features       3.435         -0.097      5.026         0.000         [0, 0]              0.000
+        OLS: fed chg + infl chg       3.437         -0.153      5.177        -3.012        [-6, 0]             -1.662
+           OLS: S&P 3m momentum       3.512         -2.345      5.059        -0.658        [-1, 0]             -0.222
+  Lasso: alpha=1.0000, keeps []
+
+==================== T4_fedfunds  (rows 297, valid n=60, test n=69, calm test n=56)
+                             model  valid_RMSE  valid_skill_%  test_RMSE  test_skill_% test_skill_90%  calm_test_skill_%  test_skill_vs_rule_% vs_rule_90%
+  Rule: same move as last 3 months       0.190         22.470      0.501        15.992      [-40, 47]             35.863                 0.000      [0, 0]
+  OLS: momentum + unemployment chg       0.190         22.116      0.527        11.613      [-44, 42]             32.972                -5.213   [-25, 13]
+                     OLS: momentum       0.191         22.005      0.468        21.460       [-7, 44]             32.860                 6.509   [-19, 30]
+            OLS: momentum + S&P 3m       0.193         21.175      0.486        18.414       [-7, 39]             27.790                 2.883   [-29, 30]
+            Lasso: all 20 features       0.197         19.257      0.495        16.878       [-0, 34]             22.453                 1.054   [-41, 36]
+         OLS: momentum + inflation       0.199         18.732      0.552         7.421      [-22, 25]             10.830               -10.203   [-59, 21]
+OLS: momentum + infl + unemp + S&P       0.202         17.368      0.619        -3.809      [-60, 20]             10.717               -23.570   [-66, -6]
+               Baseline: no change       0.244          0.000      0.596         0.000         [0, 0]              0.000               -19.037   [-88, 28]
+          OLS: Taylor-style levels       0.267         -9.046      0.697       -16.913      [-30, -8]            -20.218               -39.169  [-130, 18]
+  Lasso: alpha=0.0562, keeps ['ret_SP500_3m', 'fedfunds', 'fedfunds_chg3', 'mom3_last']
+
+saved to E:\Claude\Documents\DS_Bootcamp_Final_Model_2026-11-27\results\explore_combos

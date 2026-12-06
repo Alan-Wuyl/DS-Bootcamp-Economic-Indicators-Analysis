@@ -1,0 +1,114 @@
+﻿monthly table: 2000-01-31 .. 2026-10-31, 15 features
+base-effect formula vs exact change, 2001-2025:
+  correlation 0.9999, mean absolute gap 0.014 points
+
+example month (forecast made at the end of June 2022):
+  latest inflation (May 2022) = 8.54%,  normal month = 0.712%
+  base effect = CPI change in Jun 2021 + Jul 2021 = 1.308
+  rule: 2 x 0.712 - 1.308 = 0.115
+  actual change (Jul 2022 minus May 2022) = -0.076
+{'T1 inflation': 90, 'T2 unemployment': 88, 'T3 S&P 500': 87, 'T4 fed funds': 89} settings per task
+
+==================== T1 inflation   (validation n=60, test n=69 months)
+best setting per family on validation: Neural net (MLP) {'hidden': (4,), 'alpha': 1.0}; Lasso {'alpha': 0.1468}; Gradient boosting {'max_depth': 2, 'n_estimators': 150, 'learning_rate': 0.02}; Ridge {'alpha': 100.0}; Random forest {'max_depth': 3, 'min_samples_leaf': 10}
+                     model  valid_skill_%  test_RMSE  test_skill_% test_skill_90%  test_skill_vs_rule_%     chosen
+                  Baseline            0.0        0.8           0.0         [0, 0]                 -44.9           
+               No-fit rule           21.2        0.6          31.0       [13, 45]                   0.0           
+          Neural net (MLP)           50.9        0.9          -5.7      [-51, 20]                 -53.2           
+                     Lasso           49.9        0.6          31.0        [7, 48]                   0.0 <-- chosen
+         Gradient boosting           44.7        0.6          28.3        [6, 42]                  -3.9           
+                     Ridge           43.1        0.5          33.9        [9, 51]                   4.3           
+             Random forest           31.2        0.6          23.0        [1, 38]                 -11.6           
+    Linear (core features)           27.4        0.6          23.7       [-7, 45]                 -10.5           
+Linear (base effect + oil)           27.0        0.6          20.7      [-11, 43]                 -14.9           
+ Linear (base effect only)           23.5        0.7          18.0      [-15, 44]                 -18.8           
+       Linear (macro only)           19.3        0.6          25.1       [-5, 48]                  -8.5           
+
+==================== T2 unemployment   (validation n=60, test n=68 months)
+best setting per family on validation: Gradient boosting {'max_depth': 1, 'n_estimators': 400, 'learning_rate': 0.02}; Random forest {'max_depth': 2, 'min_samples_leaf': 10}; Neural net (MLP) {'hidden': (16,), 'alpha': 10.0}; Ridge {'alpha': 100.0}; Lasso {'alpha': 0.0046}
+                 model  valid_skill_%  test_RMSE  test_skill_% test_skill_90%     chosen
+              Baseline            0.0        2.5           0.0         [0, 0]           
+     Gradient boosting           25.2        2.7          -7.9     [-222, -3] <-- chosen
+         Random forest           19.1        2.5          -1.3      [-13, 10]           
+      Neural net (MLP)           15.5        2.6          -4.9       [-23, 3]           
+                 Ridge           14.5        2.7          -9.6      [-37, 17]           
+                 Lasso           11.1        2.9         -14.4       [-54, 7]           
+   Linear (macro only)            3.3        3.1         -26.1     [-88, -11]           
+Linear (core features)            3.3        3.0         -22.2      [-76, -3]           
+
+==================== T3 S&P 500   (validation n=60, test n=71 months)
+best setting per family on validation: Lasso {'alpha': 1.4678}; Ridge {'alpha': 10000.0}; Gradient boosting {'max_depth': 1, 'n_estimators': 50, 'learning_rate': 0.02}; Random forest {'max_depth': 2, 'min_samples_leaf': 20}; Neural net (MLP) {'hidden': (4,), 'alpha': 10.0}
+                 model  valid_skill_%  test_RMSE  test_skill_% test_skill_90%     chosen
+              Baseline            0.0        5.0           0.0         [0, 0] <-- chosen
+                 Lasso            0.0        5.0           0.0         [0, 0]           
+                 Ridge           -0.3        5.0          -0.2        [-1, 0]           
+     Gradient boosting           -2.3        5.3          -5.4       [-13, 0]           
+         Random forest           -4.5        5.1          -2.3        [-5, 1]           
+Linear (core features)           -4.5        7.0         -40.3      [-87, -5]           
+      Neural net (MLP)          -12.6        6.7         -33.9      [-75, -2]           
+
+==================== T4 fed funds   (validation n=60, test n=69 months)
+best setting per family on validation: Lasso {'alpha': 0.0316}; Random forest {'max_depth': 2, 'min_samples_leaf': 20}; Ridge {'alpha': 31.6228}; Neural net (MLP) {'hidden': (8,), 'alpha': 0.1}; Gradient boosting {'max_depth': 3, 'n_estimators': 400, 'learning_rate': 0.02}
+                 model  valid_skill_%  test_RMSE  test_skill_% test_skill_90%  test_skill_vs_rule_%     chosen
+              Baseline            0.0        0.6           0.0         [0, 0]                 -19.0           
+           No-fit rule           22.5        0.5          16.0      [-40, 47]                   0.0           
+                 Lasso           23.9        0.5          22.3        [4, 39]                   7.5           
+         Random forest           23.1        0.5          15.5       [-5, 22]                  -0.6           
+Linear (momentum only)           22.0        0.5          21.5       [-7, 44]                   6.5 <-- chosen
+Linear (core features)           19.6        0.5          10.6      [-38, 35]                  -6.4           
+   Linear (macro only)           15.8        0.6          -6.4      [-72, 22]                 -26.6           
+                 Ridge           15.0        0.5          17.1       [-8, 30]                   1.3           
+      Neural net (MLP)           14.2        0.8         -27.1      [-132, 9]                 -51.3           
+     Gradient boosting            9.3        0.9         -52.4    [-100, -41]                 -81.4           
+Lasso alpha = 0.1468. Weights in original units by refit year (features with a non-zero weight):
+      ret_Oil  ret_Oil_l1  infl_chg_last  base_effect
+2015   0.0200      0.0129         0.0000      -0.8756
+2016   0.0188      0.0129         0.0000      -0.8633
+2017   0.0177      0.0109         0.0000      -0.8505
+2018   0.0171      0.0108         0.0000      -0.8462
+2019   0.0161      0.0103         0.0000      -0.8339
+2020   0.0152      0.0096         0.0000      -0.8299
+2021   0.0107      0.0087         0.0000      -0.8309
+2022   0.0103      0.0095         0.0000      -0.8475
+2023   0.0116      0.0090         0.0201      -0.7474
+2024   0.0114      0.0090         0.0000      -0.7465
+2025   0.0112      0.0086         0.0000      -0.7401
+Reading the 2020 row: +10% oil this month adds about 10 x 0.015 = 0.15 points to the forecast; a base effect of 0.5 lowers it by about 0.4.
+
+RMSE increase when a feature is shuffled (bigger = more useful); features with zero weight show 0:
+               validation 2015-19  test 2020-25
+base_effect                 0.241         0.212
+ret_Oil                     0.086         0.062
+ret_Oil_l1                  0.062         0.050
+infl_chg_last               0.000        -0.000
+56 test months whose target window avoids 2020:
+                                          RMSE    MAE
+no change                                0.440  0.279
+gradient boosting, trained with 2020     1.205  0.829
+gradient boosting, trained without 2020  0.383  0.273
+
+With 2020 in training, the model learned 'very low unemployment -> big jump next' (true only in early 2020),
+so in 2022, when unemployment was low again, it predicted false jumps of 2-3.6 points.
+
+skill on validation vs test (% better than the baseline):
+task                    T1 inflation  T2 unemployment  T3 S&P 500  T4 fed funds
+model                                                                          
+Gradient boosting               16.0             33.0         3.0          62.0
+Lasso                           19.0             25.0         0.0           2.0
+Linear (core features)           4.0             26.0        36.0           9.0
+Neural net (MLP)                57.0             20.0        21.0          41.0
+Random forest                    8.0             20.0        -2.0           8.0
+Ridge                            9.0             24.0        -0.0          -2.0
+(numbers = validation skill minus test skill; bigger = lost more on new data)
+         actual  frozen Lasso  no-fit rule  no change  oil % this month  base effect
+2026-01  -0.219        -0.073       -0.210        0.0            12.644        0.652
+2026-02   0.895         0.245        0.140        0.0             3.814        0.258
+2026-03   1.345         0.759        0.211        0.0            53.614        0.195
+2026-04   0.881         0.603        0.287        0.0             5.619        0.261
+2026-05  -0.316        -0.099        0.276        0.0           -16.090        0.353
+2026-06  -0.863        -0.445        0.212        0.0           -22.598        0.483
+2026-07  -0.111        -0.084        0.001        0.0            22.109        0.577
+2026-08   0.413         0.009       -0.093        0.0             1.010        0.643
+
+RMSE: {'no change': 0.747, 'no-fit rule': 0.706, 'frozen Lasso': 0.395}
+frozen Lasso vs no change: 47% lower error; vs no-fit rule: 44% lower error

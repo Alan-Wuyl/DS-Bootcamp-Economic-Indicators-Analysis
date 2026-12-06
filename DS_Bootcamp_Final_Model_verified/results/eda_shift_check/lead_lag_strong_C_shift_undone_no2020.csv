@@ -1,0 +1,2 @@
+market,macro,lag,corr,n_overlap,cutoff,passes,leader
+Oil_Price,Inflation_Rate,1,0.40758710650434726,284,0.23287315663951283,True,Oil_Price

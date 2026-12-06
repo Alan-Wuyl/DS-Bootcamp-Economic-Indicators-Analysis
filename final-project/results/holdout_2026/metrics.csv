@@ -1,0 +1,4 @@
+model,RMSE,MAE,skill_vs_persistence_%,skill_vs_rule_%
+persistence,0.7467,0.6303,0.0,-5.8318
+no_fit_rule,0.7056,0.597,5.5104,0.0
+frozen_lasso,0.3951,0.3405,47.0904,44.0049

@@ -1,0 +1,6 @@
+market,macro,lag,corr,n_overlap,cutoff,passes,leader
+Oil_Price,Inflation_Rate,1,0.41861308125075575,298,0.22743865644371092,True,Oil_Price
+Oil_Price,Unemployment_Rate,-1,0.39501741639135907,298,0.22743865644371092,True,Unemployment_Rate
+Oil_Price,GDP_Growth,11,0.2623674643968994,288,0.23128084359082315,True,Oil_Price
+SP500_Close,Inflation_Rate,1,0.24605110997157242,298,0.22743865644371092,True,SP500_Close
+SP500_Close,Unemployment_Rate,1,-0.23129044888722458,298,0.22743865644371092,True,SP500_Close

@@ -1,0 +1,6 @@
+{
+  "lasso_beats_persistence_months": 8,
+  "lasso_beats_rule_months": 7,
+  "rule_beats_persistence_months": 4,
+  "n_months": 8
+}
